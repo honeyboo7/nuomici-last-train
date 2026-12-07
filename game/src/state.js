@@ -4,11 +4,11 @@
 
 export const PHASES = ['INTRO', 'INVESTIGATION', 'CLUE_FOUND', 'LETTER_RECOVERED', 'DEPARTURE'];
 export const PHASE_LABEL = {
-  INTRO: '23:47 · 小幽灵跑进站台',
-  INVESTIGATION: '23:51 · 帮它找回最重要的东西',
-  CLUE_FOUND: '23:55 · 樱花树下有线索',
-  LETTER_RECOVERED: '23:58 · 信找回来了',
-  DEPARTURE: '23:59 · 末班车进站',
+  INTRO: '小幽灵跑进站台',
+  INVESTIGATION: '帮它找回最重要的东西',
+  CLUE_FOUND: '樱花树下有线索',
+  LETTER_RECOVERED: '信找回来了',
+  DEPARTURE: '末班车进站 · 23:59',
 };
 
 export function createState() {
