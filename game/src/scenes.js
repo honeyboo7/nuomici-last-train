@@ -48,9 +48,9 @@ export function platformScene(trainHere, showLetterThought) {
   <circle cx="1176" cy="436" r="6" fill="#ffd98a" opacity=".8"/>`}
   ${showLetterThought ? `
   <!-- the letter, as the ghost's thought: a small gold envelope above it -->
-  <circle cx="726" cy="338" r="8" fill="#fdf6e3" opacity=".85"/><circle cx="690" cy="306" r="6" fill="#fdf6e3" opacity=".7"/>
-  <g transform="rotate(-8 642 259)"><rect x="600" y="228" width="84" height="62" rx="7" fill="#fff6df" stroke="#d9a441" stroke-width="3"/><path d="M602 232 L642 262 L684 232" stroke="#d9a441" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="672" cy="276" r="7" fill="#f2b8c6"/></g>
-  <circle cx="642" cy="259" r="52" fill="#ffd98a" opacity=".12"/>` : ''}
+  <circle cx="702" cy="338" r="8" fill="#fdf6e3" opacity=".85"/><circle cx="666" cy="306" r="6" fill="#fdf6e3" opacity=".7"/>
+  <g transform="rotate(-8 618 259)"><rect x="576" y="228" width="84" height="62" rx="7" fill="#fff6df" stroke="#d9a441" stroke-width="3"/><path d="M578 232 L618 262 L660 232" stroke="#d9a441" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="648" cy="276" r="7" fill="#f2b8c6"/></g>
+  <circle cx="618" cy="259" r="52" fill="#ffd98a" opacity=".12"/>` : ''}
   <!-- station roof -->
   <path d="M-10 118 L660 84 L700 150 L30 178Z" fill="#31456e" stroke="#0f1830" stroke-width="5" stroke-linejoin="round"/>
   <path d="M30 178 L700 150 L706 168 L36 196Z" fill="#f2b8c6" opacity=".85"/>
