@@ -22,7 +22,7 @@ export const CLOCK_FACE = (cx, cy, r) => `
   <circle cx="${cx}" cy="${cy}" r="6" fill="#c9506b"/>
   <text x="${cx}" y="${cy + r + 26}" text-anchor="middle" font-size="19" fill="#ffe9a8" font-weight="700" letter-spacing="3">23:59</text>`;
 
-export function platformScene(trainHere) {
+export function platformScene(trainHere, showLetterThought) {
   return `<svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-label="雨夜站台">
   <defs>
     <radialGradient id="lampGlow" cx="50%" cy="50%" r="50%">
@@ -35,8 +35,21 @@ export function platformScene(trainHere) {
   ${rain(90, 0, 1280, 0, 560, 12345)}
   <!-- distant hills + the last train's light, far down the track -->
   <path d="M0 430 Q240 360 520 420 T1280 400 V560 H0Z" fill="#16223f"/>
-  <circle cx="1212" cy="428" r="10" fill="#ffe9a8"/><circle cx="1212" cy="428" r="24" fill="#ffe9a8" opacity=".25"/>
-  <circle cx="1176" cy="436" r="6" fill="#ffd98a" opacity=".8"/>
+  ${trainHere ? '' : `
+  <!-- the last train, still far down the track: a small front silhouette + headlights + beam -->
+  <path d="M1118 400 L1246 386 V472 L1126 470Z" fill="#31456e" stroke="#ffd98a" stroke-width="3"/>
+  <rect x="1150" y="404" width="66" height="30" rx="5" fill="#ffe9a8"/>
+  <rect x="1136" y="440" width="100" height="14" rx="7" fill="#22304f"/>
+  <circle cx="1146" cy="448" r="9" fill="#ffe9a8"/><circle cx="1218" cy="448" r="9" fill="#ffe9a8"/>
+  <circle cx="1146" cy="448" r="22" fill="#ffe9a8" opacity=".3"/><circle cx="1218" cy="448" r="22" fill="#ffe9a8" opacity=".3"/>
+  <path d="M1140 454 L1060 540 L1240 540 L1226 454Z" fill="#ffe9a8" opacity=".12"/>`}
+  ${trainHere ? '' : `<circle cx="1212" cy="428" r="10" fill="#ffe9a8"/><circle cx="1212" cy="428" r="24" fill="#ffe9a8" opacity=".25"/>
+  <circle cx="1176" cy="436" r="6" fill="#ffd98a" opacity=".8"/>`}
+  ${showLetterThought ? `
+  <!-- the letter, as the ghost's thought: a small gold envelope above it -->
+  <circle cx="716" cy="316" r="7" fill="#fdf6e3" opacity=".85"/><circle cx="736" cy="296" r="5" fill="#fdf6e3" opacity=".7"/>
+  <g transform="rotate(-8 760 262)"><rect x="724" y="236" width="72" height="52" rx="6" fill="#fff6df" stroke="#d9a441" stroke-width="3"/><path d="M726 240 L760 264 L794 240" stroke="#d9a441" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="784" cy="276" r="6" fill="#f2b8c6"/></g>
+  <circle cx="760" cy="262" r="44" fill="#ffd98a" opacity=".12"/>` : ''}
   <!-- station roof -->
   <path d="M-10 118 L660 84 L700 150 L30 178Z" fill="#31456e" stroke="#0f1830" stroke-width="5" stroke-linejoin="round"/>
   <path d="M30 178 L700 150 L706 168 L36 196Z" fill="#f2b8c6" opacity=".85"/>
@@ -52,8 +65,7 @@ export function platformScene(trainHere) {
   <rect x="742" y="238" width="150" height="150" rx="10" fill="#22335a" stroke="#0f1830" stroke-width="4"/>
   <rect x="758" y="254" width="118" height="86" rx="6" fill="#ffe9a8" opacity=".92"/>
   <path d="M758 282 H876 M758 310 H876 M797 254 V340 M837 254 V340" stroke="#b98a3e" stroke-width="3"/>
-  <text x="817" y="368" text-anchor="middle" font-size="17" fill="#e8eef7">售票窗 · 已休息</text>
-  <!-- vending machine, cold blue glow -->
+    <!-- vending machine, cold blue glow -->
   <rect x="928" y="252" width="86" height="168" rx="10" fill="#7fc7de" stroke="#0f1830" stroke-width="4"/>
   <rect x="940" y="264" width="62" height="66" rx="6" fill="#eafaff"/>
   <rect x="946" y="272" width="14" height="22" rx="3" fill="#f2b8c6"/><rect x="964" y="272" width="14" height="22" rx="3" fill="#ffe9a8"/><rect x="982" y="272" width="14" height="22" rx="3" fill="#a8c69f"/>
