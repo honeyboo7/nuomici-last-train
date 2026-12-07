@@ -6,7 +6,7 @@
 // inventory.js item catalogue + the marble×letter combination
 // main.js this engine: clicks, pickups, uses, scene changes, endings
 
-import { createState, advancePhase, has, give, PHASE_LABEL} from './state.js';
+import { createState, advancePhase, has, give, PHASE_LABEL, OBJECTIVE} from './state.js';
 import { platformScene, waitingScene, treeScene, catSVG, ghostSVG} from './scenes.js';
 import { INTRO, BIG_CHOICE, ENDING, COVER_LINE} from './dialogue.js';
 import { ITEMS, combine} from './inventory.js';
@@ -34,10 +34,12 @@ const bell = () => { tone(1568,.5, 'sine',.05); tone(1568,.6, 'sine',.05,.55);};
 // ---------- dialogue engine: a queue of lines, click to advance, one choice ----------
 let queue = [], current = null, choice = null, afterQueue = null;
 function say(lines, after = null) { queue = [...lines]; afterQueue = after; nextLine();}
+const NOTE_SVG = `<svg viewBox="0 0 64 64"><rect x="26" y="10" width="12" height="7" rx="2" fill="#d9a441"/><rect x="22" y="17" width="20" height="28" rx="4" fill="#ffe9a8" stroke="#d9a441" stroke-width="2.5"/><circle cx="32" cy="31" r="6" fill="#ffc94d"/><path d="M32 45 v5 M25 52 h14" stroke="#d9a441" stroke-width="2.5" stroke-linecap="round"/></svg>`;
 function setLine(line) {
 current = line;
 $('who').textContent = line.who === 'cat'? '糯米糍站长': line.who === 'ghost'? '小幽灵': '旁白';
 $('who').className = line.who;
+$('portrait').innerHTML = line.who === 'cat' ? catSVG() : line.who === 'ghost' ? ghostSVG() : NOTE_SVG;
 $('text').textContent = line.text;
 $('status').textContent = line.text;
 $('choices').style.display = 'none';
@@ -92,10 +94,24 @@ const result = combine(a, b);
 if (result === 'reveal') { revealHiddenLine(); return;}
 if (result === 'locked-letter') { say([{ who: 'cat', text: '钥匙是开铁盒的，不是开信的。信，要亲手交出去才行。'}]); return;}
 if (result === 'pretty') { say([{ who: 'ghost', text: '哇，玻璃珠挂在伞尖上，像一颗小星星。'}]); return;}
+if (result === 'shield-photo') { shieldPhoto(); return;}
 say([{ who: 'cat', text: '这两样凑不到一块儿去。再想想。'}]);
 }
 function pickup(item, lines, after = null) {
 give(state, item); chime(); renderInventory(); say(lines, after);
+}
+
+// The second combination payoff: the umbrella shields the photo from the rain
+// so the writing on its back can be read — and the ending remembers it.
+function shieldPhoto() {
+if (state.flags.photoRead) { say([{ who: 'note', text: '合影背面那行小字还在：「等我回来。——写给站台的人」'}]); return;}
+state.flags.photoRead = true; chime();
+say([
+{ who: 'note', text: '站长把小伞撑在合影上方，雨水顺着伞面滑下去——'},
+{ who: 'note', text: '合影背面浮现一行小字：「等我回来。——写给站台的人」'},
+{ who: 'ghost', text: '……是他写的。他说过等我回来。我都快忘了。'},
+{ who: 'cat', text: '那这封信，更得替他寄到了。'},
+]);
 }
 
 // The combination payoff: marble held to the light reveals the hidden line.
@@ -151,6 +167,7 @@ Object.assign(el.style, { left: p.left, top: p.top, width: p.width});
 // at departure the ghost stands at the train door
 if (state.flags.trainArrived) Object.assign($('ghost').style, { left: '72%', top: '44%', width: '12%'});
 $('phase').textContent = PHASE_LABEL[state.phase];
+$('objective').textContent = OBJECTIVE[state.phase];
 const hs = $('hotspots'); hs.innerHTML = '';
 // In screenshot mode (?shot=…) only the three core hotspots keep a text tag and the
 // scene-navigation dots are hidden: the advisors' one consistent complaint was
@@ -278,9 +295,11 @@ state.flags.trainArrived = true; bell();
 renderScene();
 say(ENDING(state.flags.choiceAnswer), () => {
 state.flags.ended = true;
-$('ending-line').textContent = state.flags.choiceAnswer === 'afraid'
+let line = state.flags.choiceAnswer === 'afraid'
 ? '“不知道也没关系，先陪你做完。”——它都记得。'
 : '“找回来，它就还在。”——信找回来了，也一定会寄到。';
+if (state.flags.photoRead) line += ' 合影背面那行字，他一直记得。';
+$('ending-line').textContent = line;
 $('ending').style.display = 'grid';
 });
 }
