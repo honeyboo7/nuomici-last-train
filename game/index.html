@@ -28,11 +28,17 @@
   .hotspot.nav .tag { color: #ffd3e2; border-color: rgba(255,211,226,.6); }
   /* top bar: title + phase clock */
   #topbar { position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: flex-start; padding: 10px 14px; z-index: 8; pointer-events: none; }
+  #topleft { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+  #objective { background: rgba(13,20,40,.72); color: #ffe9a8; border: 1.5px solid rgba(255,233,168,.4); border-radius: 10px; padding: 4px 12px; font-size: clamp(11px, 1.35vw, 16px); font-weight: 700; letter-spacing: 1px; }
   #title { background: rgba(13,20,40,.72); color: #fdf6e3; border: 1.5px solid rgba(253,246,227,.35); border-radius: 10px; padding: 5px 12px; font-size: clamp(12px, 1.6vw, 19px); font-weight: 700; letter-spacing: 2px; }
   #phase { background: rgba(13,20,40,.72); color: #ffe9a8; border: 1.5px solid rgba(255,233,168,.4); border-radius: 10px; padding: 5px 12px; font-size: clamp(11px, 1.45vw, 17px); font-weight: 700; letter-spacing: 1px; }
   /* bottom: dialogue (left) + inventory strip (right), never covering the characters */
   #bottom { position: absolute; left: 0; right: 0; bottom: 0; display: flex; gap: 10px; padding: 10px 12px; z-index: 9; align-items: stretch; }
-  #dialogue { flex: 1 1 auto; min-height: 86px; background: rgba(13,22,46,.88); border: 2px solid rgba(255,233,168,.5); border-radius: 14px; color: #f4f0e6; padding: 10px 16px 12px; cursor: pointer; }
+  #dialogue { flex: 1 1 auto; min-height: 86px; background: rgba(13,22,46,.88); border: 2px solid rgba(255,233,168,.5); border-radius: 14px; color: #f4f0e6; padding: 10px 16px 12px; cursor: pointer; display: flex; gap: 12px; align-items: flex-start; }
+  #portrait { flex: 0 0 auto; width: clamp(44px, 5.6vw, 64px); height: clamp(44px, 5.6vw, 64px); border-radius: 50%; overflow: hidden; border: 2px solid rgba(255,233,168,.7); background: #1a2745; margin-top: 2px; }
+  #portrait svg { width: 100%; height: 100%; display: block; }
+  #dlg-main { flex: 1; min-width: 0; }
+  #scope { margin-top: 6px; font-size: clamp(10px, 1.2vw, 14px); color: rgba(253,246,227,.85); letter-spacing: 1px; }
   #who { font-size: clamp(12px, 1.5vw, 18px); font-weight: 800; letter-spacing: 2px; margin-bottom: 4px; }
   #who.cat { color: #f6a8c1; } #who.ghost { color: #bcd6f2; } #who.note { color: #ffe9a8; }
   #text { font-size: clamp(14px, 1.9vw, 23px); line-height: 1.45; }
@@ -63,13 +69,17 @@
   <div id="cat" class="char"></div>
   <div id="ghost" class="char"></div>
   <div id="hotspots"></div>
-  <div id="topbar"><div id="title">🌸 末班车站的糯米糍站长<br><span style="font-size:.62em;letter-spacing:1px;opacity:.85">The Last Train at Mochi Station</span></div><div id="phase"></div></div>
+  <div id="topbar"><div id="topleft"><div id="title">🌸 末班车站的糯米糍站长<br><span style="font-size:.62em;letter-spacing:1px;opacity:.85">The Last Train at Mochi Station</span></div><div id="objective"></div></div><div id="phase"></div></div>
   <div id="bottom">
     <div id="dialogue" role="button" aria-label="对话，点击继续">
-      <div id="who" class="note">旁白</div>
-      <div id="text"></div>
-      <div id="choices"></div>
-      <div id="next">▼ 点击继续</div>
+      <div id="portrait"></div>
+      <div id="dlg-main">
+        <div id="who" class="note">旁白</div>
+        <div id="text"></div>
+        <div id="choices"></div>
+        <div id="scope">3 场景 · 5 阶段状态机 · 2 道具组合 · 有记忆的对话选择</div>
+        <div id="next">▼ 点击继续</div>
+      </div>
     </div>
     <div id="inventory"><div class="cap">道具栏 · 点两件可组合</div><div id="slots"></div></div>
   </div>
