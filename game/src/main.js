@@ -122,10 +122,10 @@ tree: { cat: { left: '18%', top: '50%', width: '16%'}, ghost: { left: '52%', top
 const HOTSPOTS = [
 // platform
 { scene: 'platform', id: 'bench', x: 17, y: 64, label: '长椅', act: 'bench', core: true},
-{ scene: 'platform', id: 'vending', x: 75, y: 47, label: '贩卖机', act: 'vending', core: true},
+{ scene: 'platform', id: 'vending', x: 75, y: 47, label: '贩卖机', act: 'vending'},
 { scene: 'platform', id: 'clock', x: 82, y: 24, label: '站钟 23:59', act: 'clock'},
 { scene: 'platform', id: 'ticket', x: 64, y: 42, label: '售票窗', act: 'ticket'},
-{ scene: 'platform', id: 'lamp', x: 34, y: 40, label: '站台灯', act: 'lamp'},
+{ scene: 'platform', id: 'lamp', x: 34, y: 40, label: '站台灯', act: 'lamp', core: true},
 { scene: 'platform', id: 'tracks', x: 93, y: 62, label: '末班车 · 车灯', act: 'tracks', core: true},
 { scene: 'platform', id: 'toWaiting', x: 8, y: 30, label: '候车室 →', nav: true, act: 'goWaiting'},
 { scene: 'platform', id: 'toTree', x: 47, y: 24, label: '站前樱花树 →', nav: true, act: 'goTree'},
