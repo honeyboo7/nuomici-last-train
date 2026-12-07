@@ -1,4 +1,4 @@
-// inventory.js — the item catalogue and the one real item combination.
+// inventory.js — the item catalogue and the two real item combinations.
 // Items are little hand-drawn SVG cards; the strip at the bottom of the screen
 // renders whatever the state machine says the player is carrying.
 
@@ -25,17 +25,19 @@ export const ITEMS = {
   },
   photo: {
     name: '一张合影',
-    desc: '两个小小的身影，站在同一棵樱花树下。',
+    desc: '两个小小的身影，站在同一棵樱花树下。背面好像有字，怕雨淋。',
     svg: `<svg viewBox="0 0 48 48"><rect x="8" y="10" width="32" height="28" rx="3" fill="#fdfdf8" stroke="#9aa3ad" stroke-width="2.5"/><circle cx="19" cy="22" r="4" fill="#f6a8c1"/><circle cx="30" cy="22" r="4" fill="#cfe8f7"/><path d="M12 34 Q24 27 36 34" stroke="#a8c69f" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`,
   },
 };
 
-// The single combination the game is built around:
+// The two combinations the game is built around:
 // marble + letter, used at a lamp, refracts the lamplight and reveals the
-// hidden line on the envelope. Any other pairing answers honestly.
+// hidden line on the envelope; umbrella + photo shields the photo from the
+// rain so the writing on its back can be read. Any other pairing answers honestly.
 export function combine(a, b) {
   const pair = [a, b].sort().join('+');
   if (pair === 'letter+marble') return 'reveal';
+  if (pair === 'photo+umbrella') return 'shield-photo';
   if (pair === 'key+letter') return 'locked-letter';
   if (pair === 'marble+umbrella') return 'pretty';
   return null;
