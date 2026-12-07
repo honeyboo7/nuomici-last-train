@@ -8,6 +8,7 @@
 <style>
   html, body { margin: 0; height: 100%; background: #0b1122; overflow: hidden; font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
   #wrap { position: fixed; inset: 0; display: grid; place-items: center; }
+  #stage::after { content: ''; position: absolute; inset: 0; z-index: 6; pointer-events: none; opacity: .07; mix-blend-mode: overlay; background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="140" height="140"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2"/><feColorMatrix type="saturate" values="0"/></filter><rect width="140" height="140" filter="url(%23n)"/></svg>'); }
   #stage { position: relative; width: min(100vw, 177.78vh); aspect-ratio: 16 / 9; max-height: 100vh; background: #131c38; box-shadow: 0 0 60px #000 inset; overflow: hidden; user-select: none; }
   #scene { position: absolute; inset: 0; }
   #scene svg { width: 100%; height: 100%; display: block; }
@@ -62,7 +63,7 @@
   <div id="cat" class="char"></div>
   <div id="ghost" class="char"></div>
   <div id="hotspots"></div>
-  <div id="topbar"><div id="title">🌸 末班车站的糯米糍站长</div><div id="phase"></div></div>
+  <div id="topbar"><div id="title">🌸 末班车站的糯米糍站长<br><span style="font-size:.62em;letter-spacing:1px;opacity:.85">The Last Train at Mochi Station</span></div><div id="phase"></div></div>
   <div id="bottom">
     <div id="dialogue" role="button" aria-label="对话，点击继续">
       <div id="who" class="note">旁白</div>
@@ -70,7 +71,7 @@
       <div id="choices"></div>
       <div id="next">▼ 点击继续</div>
     </div>
-    <div id="inventory"><div class="cap">道具栏</div><div id="slots"></div></div>
+    <div id="inventory"><div class="cap">道具栏 · 点两件可组合</div><div id="slots"></div></div>
   </div>
   <div id="ending"><div class="card">
     <h1>🌸 末班车站的糯米糍站长</h1>
