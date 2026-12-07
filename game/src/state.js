@@ -3,9 +3,16 @@
 // so the story can never run out of order: each phase has one clear trigger.
 
 export const PHASES = ['INTRO', 'INVESTIGATION', 'CLUE_FOUND', 'LETTER_RECOVERED', 'DEPARTURE'];
+export const OBJECTIVE = {
+  INTRO: '目标：听小幽灵说说它丢了什么',
+  INVESTIGATION: '目标：找到那封没寄出的信',
+  CLUE_FOUND: '目标：照出信封上的隐藏文字',
+  LETTER_RECOVERED: '目标：带着信回站台，赶末班车',
+  DEPARTURE: '目标：把信交到末班车上',
+};
 export const PHASE_LABEL = {
   INTRO: '小幽灵跑进站台',
-  INVESTIGATION: '帮它找回最重要的东西',
+  INVESTIGATION: '末班车 23:59 进站',
   CLUE_FOUND: '樱花树下有线索',
   LETTER_RECOVERED: '信找回来了',
   DEPARTURE: '末班车进站 · 23:59',
