@@ -37,19 +37,20 @@ export function platformScene(trainHere, showLetterThought) {
   <path d="M0 430 Q240 360 520 420 T1280 400 V560 H0Z" fill="#16223f"/>
   ${trainHere ? '' : `
   <!-- the last train, still far down the track: a small front silhouette + headlights + beam -->
-  <path d="M1118 400 L1246 386 V472 L1126 470Z" fill="#31456e" stroke="#ffd98a" stroke-width="3"/>
-  <rect x="1150" y="404" width="66" height="30" rx="5" fill="#ffe9a8"/>
-  <rect x="1136" y="440" width="100" height="14" rx="7" fill="#22304f"/>
-  <circle cx="1146" cy="448" r="9" fill="#ffe9a8"/><circle cx="1218" cy="448" r="9" fill="#ffe9a8"/>
-  <circle cx="1146" cy="448" r="22" fill="#ffe9a8" opacity=".3"/><circle cx="1218" cy="448" r="22" fill="#ffe9a8" opacity=".3"/>
-  <path d="M1140 454 L1060 540 L1240 540 L1226 454Z" fill="#ffe9a8" opacity=".12"/>`}
+  <path d="M1096 388 L1256 372 V478 L1104 476Z" fill="#3a4f7d" stroke="#ffd98a" stroke-width="3"/>
+  <rect x="1128" y="396" width="84" height="34" rx="5" fill="#ffe9a8"/>
+  <rect x="1226" y="400" width="20" height="30" rx="4" fill="#ffe9a8"/>
+  <rect x="1116" y="444" width="120" height="14" rx="7" fill="#22304f"/>
+  <circle cx="1136" cy="452" r="9" fill="#ffe9a8"/><circle cx="1226" cy="452" r="9" fill="#ffe9a8"/>
+  <circle cx="1136" cy="452" r="22" fill="#ffe9a8" opacity=".3"/><circle cx="1226" cy="452" r="22" fill="#ffe9a8" opacity=".3"/>
+  <path d="M1130 458 L1040 540 L1250 540 L1240 458Z" fill="#ffe9a8" opacity=".12"/>`}
   ${trainHere ? '' : `<circle cx="1212" cy="428" r="10" fill="#ffe9a8"/><circle cx="1212" cy="428" r="24" fill="#ffe9a8" opacity=".25"/>
   <circle cx="1176" cy="436" r="6" fill="#ffd98a" opacity=".8"/>`}
   ${showLetterThought ? `
   <!-- the letter, as the ghost's thought: a small gold envelope above it -->
-  <circle cx="716" cy="316" r="7" fill="#fdf6e3" opacity=".85"/><circle cx="736" cy="296" r="5" fill="#fdf6e3" opacity=".7"/>
-  <g transform="rotate(-8 760 262)"><rect x="724" y="236" width="72" height="52" rx="6" fill="#fff6df" stroke="#d9a441" stroke-width="3"/><path d="M726 240 L760 264 L794 240" stroke="#d9a441" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="784" cy="276" r="6" fill="#f2b8c6"/></g>
-  <circle cx="760" cy="262" r="44" fill="#ffd98a" opacity=".12"/>` : ''}
+  <circle cx="726" cy="338" r="8" fill="#fdf6e3" opacity=".85"/><circle cx="690" cy="306" r="6" fill="#fdf6e3" opacity=".7"/>
+  <g transform="rotate(-8 642 259)"><rect x="600" y="228" width="84" height="62" rx="7" fill="#fff6df" stroke="#d9a441" stroke-width="3"/><path d="M602 232 L642 262 L684 232" stroke="#d9a441" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="672" cy="276" r="7" fill="#f2b8c6"/></g>
+  <circle cx="642" cy="259" r="52" fill="#ffd98a" opacity=".12"/>` : ''}
   <!-- station roof -->
   <path d="M-10 118 L660 84 L700 150 L30 178Z" fill="#31456e" stroke="#0f1830" stroke-width="5" stroke-linejoin="round"/>
   <path d="M30 178 L700 150 L706 168 L36 196Z" fill="#f2b8c6" opacity=".85"/>
@@ -212,7 +213,7 @@ export function ghostSVG() {
   <circle cx="78" cy="112" r="6.5" fill="#31456e"/><circle cx="116" cy="112" r="6.5" fill="#31456e"/>
   <ellipse cx="97" cy="130" rx="6" ry="8" fill="#31456e"/>
   <ellipse cx="60" cy="128" rx="10" ry="6" fill="#bcd6f2" opacity=".8"/><ellipse cx="134" cy="128" rx="10" ry="6" fill="#bcd6f2" opacity=".8"/>
-  <path d="M40 168 Q22 178 30 196" stroke="#bcd6f2" stroke-width="9" fill="none" stroke-linecap="round"/>
+  <path d="M40 168 Q14 148 26 124" stroke="#bcd6f2" stroke-width="9" fill="none" stroke-linecap="round"/>
   </g>
   <!-- tiny suitcase -->
   <path d="M22 196 Q14 214 22 226" stroke="#bcd6f2" stroke-width="7" fill="none" stroke-linecap="round"/>
