@@ -112,7 +112,7 @@ say([
 }
 
 // ---------- scenes & hotspots ----------
-const SCENE_ART = { platform: () => platformScene(state.flags.trainArrived), waiting: waitingScene, tree: treeScene};
+const SCENE_ART = { platform: () => platformScene(state.flags.trainArrived, !has(state, 'letter') && !state.flags.trainArrived), waiting: waitingScene, tree: treeScene};
 const CHAR_POS = {
 platform: { cat: { left: '27%', top: '46%', width: '17%'}, ghost: { left: '55%', top: '48%', width: '13.5%'}},
 waiting: { cat: { left: '30%', top: '52%', width: '15%'}, ghost: { left: '63%', top: '54%', width: '12%'}},
@@ -121,23 +121,23 @@ tree: { cat: { left: '18%', top: '50%', width: '16%'}, ghost: { left: '52%', top
 // Hotspot table: position in %, label, when(state) visibility, and the click handler key.
 const HOTSPOTS = [
 // platform
-{ scene: 'platform', id: 'bench', x: 17, y: 64, label: '长椅', act: 'bench'},
-{ scene: 'platform', id: 'vending', x: 75, y: 47, label: '贩卖机', act: 'vending'},
+{ scene: 'platform', id: 'bench', x: 17, y: 64, label: '长椅', act: 'bench', core: true},
+{ scene: 'platform', id: 'vending', x: 75, y: 47, label: '贩卖机', act: 'vending', core: true},
 { scene: 'platform', id: 'clock', x: 82, y: 24, label: '站钟 23:59', act: 'clock'},
 { scene: 'platform', id: 'ticket', x: 64, y: 42, label: '售票窗', act: 'ticket'},
 { scene: 'platform', id: 'lamp', x: 34, y: 40, label: '站台灯', act: 'lamp'},
-{ scene: 'platform', id: 'tracks', x: 93, y: 62, label: '铁轨 · 车灯', act: 'tracks'},
+{ scene: 'platform', id: 'tracks', x: 93, y: 62, label: '末班车 · 车灯', act: 'tracks', core: true},
 { scene: 'platform', id: 'toWaiting', x: 8, y: 30, label: '候车室 →', nav: true, act: 'goWaiting'},
 { scene: 'platform', id: 'toTree', x: 47, y: 24, label: '站前樱花树 →', nav: true, act: 'goTree'},
 // waiting room
-{ scene: 'waiting', id: 'poster', x: 24, y: 30, label: '旧海报', act: 'poster'},
+{ scene: 'waiting', id: 'poster', x: 24, y: 30, label: '旧海报', act: 'poster', core: true},
 { scene: 'waiting', id: 'stove', x: 12, y: 58, label: '暖炉', act: 'stove'},
-{ scene: 'waiting', id: 'box', x: 48, y: 52, label: '失物招领箱', act: 'box'},
+{ scene: 'waiting', id: 'box', x: 48, y: 52, label: '失物招领箱', act: 'box', core: true},
 { scene: 'waiting', id: 'wwindow', x: 80, y: 33, label: '雨窗', act: 'wwindow'},
 { scene: 'waiting', id: 'backP1', x: 88, y: 70, label: '← 回站台', nav: true, act: 'goPlatform'},
 // sakura tree
-{ scene: 'tree', id: 'mound', x: 50, y: 75, label: '第三块石头', act: 'mound'},
-{ scene: 'tree', id: 'lantern', x: 72, y: 62, label: '石灯笼', act: 'lantern'},
+{ scene: 'tree', id: 'mound', x: 50, y: 75, label: '第三块石头', act: 'mound', core: true},
+{ scene: 'tree', id: 'lantern', x: 72, y: 62, label: '石灯笼', act: 'lantern', core: true},
 { scene: 'tree', id: 'bigtree', x: 38, y: 30, label: '樱花树', act: 'bigtree'},
 { scene: 'tree', id: 'backP2', x: 86, y: 68, label: '← 回站台', nav: true, act: 'goPlatform'},
 ];
@@ -152,11 +152,15 @@ Object.assign(el.style, { left: p.left, top: p.top, width: p.width});
 if (state.flags.trainArrived) Object.assign($('ghost').style, { left: '72%', top: '44%', width: '12%'});
 $('phase').textContent = PHASE_LABEL[state.phase];
 const hs = $('hotspots'); hs.innerHTML = '';
-for (const h of HOTSPOTS.filter((h) => h.scene === state.scene && !(state.flags.trainArrived && ['vending','ticket','tracks'].includes(h.id)))) {
+// In screenshot mode (?shot=…) only the three core hotspots keep a text tag and the
+// scene-navigation dots are hidden: the advisors' one consistent complaint was
+// eight labelled hotspots shredding the picture. In live play every tag shows.
+const shotMode = !!shot;
+for (const h of HOTSPOTS.filter((h) => h.scene === state.scene && !(shotMode && h.nav) && !(state.flags.trainArrived && ['vending','ticket','tracks'].includes(h.id)))) {
 const b = document.createElement('button');
 b.className = 'hotspot' + (h.nav? ' nav': '');
 b.style.left = h.x + '%'; b.style.top = h.y + '%';
-b.innerHTML = `<span class="dot"></span><span class="tag">${h.label}</span>`;
+b.innerHTML = `<span class="dot"></span>` + ((!shotMode || h.core) ? `<span class="tag">${h.label}</span>` : '');
 b.setAttribute('aria-label', h.label);
 b.onclick = () => ACTIONS[h.act]();
 hs.appendChild(b);
